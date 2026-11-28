@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "steps_checked": 700,
+  "max_cg_relative_residual": 9.99984587696e-07,
+  "max_divergence_rms": 3.22108949446e-07,
+  "status": "complete",
+  "interpretation": "Checks numerical projection and saved data; not an engineering turbulence validation.",
+  "frames_checked": 121,
+  "camera_azimuth": 35,
+  "camera_elevation": 12,
+  "compact_volume_dtype": "float16",
+  "compact_grid": [
+    80,
+    128,
+    80
+  ]
+}

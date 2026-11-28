@@ -1,0 +1,85 @@
++ /scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/build/smoke_sim --self-test /scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/validation/gpu
+GPU self-test outputs: "/scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/validation/gpu"
++ /scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/build/smoke_sim --nx 160 --out /scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/pilots/large --pilot-steps 24 --duration 6.0 --budget 180 --seed 379 --width 640 --height 640
+Smoke grid: 160 x 256 x 160 = 6553600 pressure unknowns; 45660160 nonzeros
+Step 10 time=0.1 dt=0.01 CG=1187 div=6.71525e-09 elapsed=5.94274 s
+Step 20 time=0.2 dt=0.01 CG=1197 div=1.41342e-08 elapsed=11.8692 s
+Simulation status: pilot; outputs: "/scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/pilots/large"
++ /scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/build/smoke_sim --nx 120 --out /scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/pilots/standard --pilot-steps 24 --duration 6.0 --budget 180 --seed 379 --width 640 --height 640
+Smoke grid: 120 x 192 x 120 = 2764800 pressure unknowns; 19232640 nonzeros
+Step 10 time=0.1 dt=0.01 CG=884 div=5.2399e-09 elapsed=1.97573 s
+Step 20 time=0.2 dt=0.01 CG=890 div=1.08173e-08 elapsed=3.93212 s
+Simulation status: pilot; outputs: "/scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/pilots/standard"
++ /scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/build/smoke_sim --nx 120 --duration 6.0 --budget 1479.092852288857 --seed 379 --width 640 --height 640 --out /scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/simulation
+Smoke grid: 120 x 192 x 120 = 2764800 pressure unknowns; 19232640 nonzeros
+Step 10 time=0.1 dt=0.01 CG=884 div=5.19582e-09 elapsed=2.02157 s
+Step 20 time=0.2 dt=0.01 CG=890 div=1.09176e-08 elapsed=4.00929 s
+Step 30 time=0.3 dt=0.01 CG=900 div=1.80542e-08 elapsed=6.01062 s
+Step 40 time=0.4 dt=0.01 CG=906 div=2.65403e-08 elapsed=8.03547 s
+Step 50 time=0.5 dt=0.01 CG=911 div=3.7566e-08 elapsed=10.0723 s
+Step 60 time=0.6 dt=0.01 CG=908 div=4.91466e-08 elapsed=12.1034 s
+Step 70 time=0.7 dt=0.01 CG=904 div=6.11245e-08 elapsed=14.1284 s
+Step 80 time=0.8 dt=0.01 CG=902 div=7.65189e-08 elapsed=16.1484 s
+Step 90 time=0.9 dt=0.01 CG=903 div=8.74745e-08 elapsed=18.1685 s
+Step 100 time=1 dt=0.01 CG=903 div=1.00747e-07 elapsed=20.1979 s
+Step 110 time=1.1 dt=0.01 CG=900 div=1.0641e-07 elapsed=22.225 s
+Step 120 time=1.18883 dt=0.00955409 CG=899 div=1.11788e-07 elapsed=24.2303 s
+Step 130 time=1.26805 dt=0.00900845 CG=900 div=1.15445e-07 elapsed=26.2453 s
+Step 140 time=1.35 dt=0.00543559 CG=902 div=1.14179e-07 elapsed=28.267 s
+Step 150 time=1.4368 dt=0.00925038 CG=905 div=1.19913e-07 elapsed=30.2769 s
+Step 160 time=1.51949 dt=0.00976441 CG=910 div=1.21541e-07 elapsed=32.3267 s
+Step 170 time=1.61 dt=0.01 CG=911 div=1.20822e-07 elapsed=34.3608 s
+Step 180 time=1.71 dt=0.01 CG=914 div=1.23557e-07 elapsed=36.4019 s
+Step 190 time=1.81 dt=0.01 CG=913 div=1.22159e-07 elapsed=38.4563 s
+Step 200 time=1.91 dt=0.01 CG=910 div=1.2621e-07 elapsed=40.4949 s
+Step 210 time=2.01 dt=0.01 CG=900 div=1.30339e-07 elapsed=42.5167 s
+Step 220 time=2.11 dt=0.01 CG=891 div=1.33695e-07 elapsed=44.5161 s
+Step 230 time=2.21 dt=0.01 CG=888 div=1.40991e-07 elapsed=46.5085 s
+Step 240 time=2.30997 dt=0.00997288 CG=884 div=1.48567e-07 elapsed=48.4939 s
+Step 250 time=2.39676 dt=0.00920705 CG=883 div=1.5507e-07 elapsed=50.4623 s
+Step 260 time=2.47694 dt=0.00896993 CG=884 div=1.62157e-07 elapsed=52.458 s
+Step 270 time=2.55901 dt=0.00900675 CG=888 div=1.66747e-07 elapsed=54.4459 s
+Step 280 time=2.64596 dt=0.00923197 CG=889 div=1.73331e-07 elapsed=56.4248 s
+Step 290 time=2.72839 dt=0.00942186 CG=890 div=1.76743e-07 elapsed=58.4156 s
+Step 300 time=2.80905 dt=0.00905316 CG=891 div=1.79696e-07 elapsed=60.4056 s
+Step 310 time=2.89424 dt=0.00881573 CG=890 div=1.85573e-07 elapsed=62.3811 s
+Step 320 time=2.97636 dt=0.00878876 CG=889 div=1.89939e-07 elapsed=64.3721 s
+Step 330 time=3.05878 dt=0.00878201 CG=890 div=1.93167e-07 elapsed=66.3602 s
+Step 340 time=3.14425 dt=0.00886884 CG=891 div=1.95032e-07 elapsed=68.3418 s
+Step 350 time=3.22661 dt=0.00885582 CG=891 div=1.98694e-07 elapsed=70.3361 s
+Step 360 time=3.30887 dt=0.00887395 CG=892 div=2.02297e-07 elapsed=72.334 s
+Step 370 time=3.39496 dt=0.00906818 CG=894 div=2.05151e-07 elapsed=74.3231 s
+Step 380 time=3.47821 dt=0.00946204 CG=896 div=2.05052e-07 elapsed=76.3198 s
+Step 390 time=3.55984 dt=0.00983836 CG=897 div=2.09928e-07 elapsed=78.35 s
+Step 400 time=3.65 dt=0.01 CG=897 div=2.12922e-07 elapsed=80.3537 s
+Step 410 time=3.74 dt=0.01 CG=893 div=2.16761e-07 elapsed=82.3594 s
+Step 420 time=3.84 dt=0.01 CG=898 div=2.2323e-07 elapsed=84.3677 s
+Step 430 time=3.91825 dt=0.00906723 CG=898 div=2.27668e-07 elapsed=86.3894 s
+Step 440 time=4 dt=0.00718007 CG=897 div=2.32965e-07 elapsed=88.4203 s
+Step 450 time=4.07402 dt=0.00798055 CG=895 div=2.38688e-07 elapsed=90.4032 s
+Step 460 time=4.14661 dt=0.00769735 CG=894 div=2.44585e-07 elapsed=92.39 s
+Step 470 time=4.21522 dt=0.00761061 CG=896 div=2.46861e-07 elapsed=94.3849 s
+Step 480 time=4.2879 dt=0.0075762 CG=897 div=2.51137e-07 elapsed=96.3911 s
+Step 490 time=4.35768 dt=0.00768211 CG=894 div=2.52856e-07 elapsed=98.3922 s
+Step 500 time=4.43141 dt=0.0078677 CG=890 div=2.57289e-07 elapsed=100.356 s
+Step 510 time=4.5 dt=0.00176141 CG=889 div=2.5923e-07 elapsed=102.345 s
+Step 520 time=4.5733 dt=0.00773329 CG=889 div=2.62707e-07 elapsed=104.319 s
+Step 530 time=4.64548 dt=0.00753189 CG=890 div=2.66976e-07 elapsed=106.294 s
+Step 540 time=4.71502 dt=0.00750413 CG=892 div=2.6722e-07 elapsed=108.282 s
+Step 550 time=4.78784 dt=0.0076078 CG=892 div=2.70448e-07 elapsed=110.259 s
+Step 560 time=4.85779 dt=0.00779226 CG=891 div=2.73608e-07 elapsed=112.251 s
+Step 570 time=4.93214 dt=0.00807472 CG=891 div=2.75753e-07 elapsed=114.226 s
+Step 580 time=5 dt=0.000504601 CG=892 div=2.78096e-07 elapsed=116.215 s
+Step 590 time=5.08466 dt=0.0087259 CG=895 div=2.84334e-07 elapsed=118.194 s
+Step 600 time=5.16827 dt=0.00914352 CG=898 div=2.8745e-07 elapsed=120.199 s
+Step 610 time=5.25 dt=0.00287481 CG=901 div=2.88773e-07 elapsed=122.221 s
+Step 620 time=5.33922 dt=0.00982194 CG=902 div=2.9422e-07 elapsed=124.231 s
+Step 630 time=5.41993 dt=0.00997544 CG=901 div=2.94883e-07 elapsed=126.251 s
+Step 640 time=5.5 dt=0.000467206 CG=903 div=2.98467e-07 elapsed=128.269 s
+Step 650 time=5.58693 dt=0.0091397 CG=904 div=3.04152e-07 elapsed=130.275 s
+Step 660 time=5.66782 dt=0.00889232 CG=905 div=3.07101e-07 elapsed=132.297 s
+Step 670 time=5.75 dt=0.0059977 CG=904 div=3.09636e-07 elapsed=134.32 s
+Step 680 time=5.83534 dt=0.00884746 CG=902 div=3.13789e-07 elapsed=136.33 s
+Step 690 time=5.91729 dt=0.00864331 CG=899 div=3.16861e-07 elapsed=138.352 s
+Step 700 time=6 dt=0.00715001 CG=896 div=3.20158e-07 elapsed=140.367 s
+Simulation status: complete; outputs: "/scratch/11809/jbennikutty80/rsm_smoke/run_1177447_omSSJt/simulation"

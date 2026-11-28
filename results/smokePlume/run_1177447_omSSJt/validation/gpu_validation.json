@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "pressure_relative_solution_error": 4.673750055795211e-08,
+  "pressure_relative_residual": 8.246354731107777e-07,
+  "divergence_reduction_ratio": 8.361335785328484e-07,
+  "smallest_pressure_eigenvalue": 0.9630546368615757,
+  "advection_max_absolute_error": 2.384185791015625e-07,
+  "zero_flow_passed": true,
+  "wall_conditions_passed": true
+}

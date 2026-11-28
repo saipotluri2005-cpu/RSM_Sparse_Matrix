@@ -1,0 +1,2 @@
+{
+"schema":1,"nx":80,"ny":128,"nz":80,"compact_nx":80,"compact_ny":128,"compact_nz":80,"width":640,"height":640,"seed":379,"duration":6,"azimuth":35,"elevation":12,"gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","unknowns":819200,"cg_tolerance":1e-6,"max_cg_iterations":2000,"dt_max":0.01,"frame_interval":0.05,"domain":[1,1.6,1],"units":"dimensionless","boundary":"solid sides/bottom, pressure-zero open top"}

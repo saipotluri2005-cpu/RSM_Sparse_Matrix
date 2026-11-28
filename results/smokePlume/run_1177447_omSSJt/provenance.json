@@ -1,0 +1,24 @@
+{
+  "source_sha256": {
+    "gpu_cg.cu": "276073e942718f5d8d864e91ce65d82cccf5cfa7201fd2a3bfeb6ead8c83edb2",
+    "sparse_prep.hpp": "33652d849c50503ba55399a244f0287d74ed77e1ff745c04faf60e390e1ebc15",
+    "gpu_cg_logic.hpp": "b8d45d4a053b3b1d54ab197dfc6e32f965b2cb5aa0c8de09ae59da87eec941c7",
+    "Makefile": "25657064b1377f6185000c20f30a69aa4e5c37945128c0c66eda1bde3eb0eda4",
+    "viz_smoke.slurm": "04bf29296d4bb13379e0bb8ec1288a0f88900f62eaa401cca24c5a5302a27738",
+    "viz/smoke.mk": "688f814d14e5450dbacc86280b2dcdf993cfacf8d6d9622ebca08d5f3c7dd9e1",
+    "viz/smoke_sim.cu": "81e94d1e6f6abddd0851e61031c085ca7c1d78e3f2a17fb6d13f5483a4df8f3b",
+    "viz/smoke_cg_adapter.cuh": "fc0687938fc818118c40089581ce7bd6b22e91206edb01b615cf29baa1ee0c21",
+    "viz/smoke_core.cuh": "bcaf70715fda4732496967ef51930c26b2ae1f44172600abf0224d153f7523ef",
+    "viz/smoke_render.cuh": "6de6f77c623ebb2a176be87a421be39cea37dfea531c6265b290c564d17d462e",
+    "viz/smoke_job.py": "a6686c71a591481e791f388996bb673f980714d1aba6681de49dd9bb603ea699",
+    "viz/render_smoke.py": "7788f1c77e6c9ad84798dda0865d86601e835f42029b426dfbec6412cb0ac42a",
+    "viz/test_smoke.py": "c22634ecb902b630027aa3517761c55665eb3664db26cf1d10056bc7028cb951",
+    "viz/SMOKE.md": "5225d0ede49c4324b7dcf7f995d97710de9c3880f2fce2267ec9cc527bef27a1"
+  },
+  "executable_sha256": "e822049082ecf6521413a42cee32839c087dc2cf7922680aeccd25ff7bba9c42",
+  "requested_preset": "auto",
+  "requested_duration": 6.0,
+  "simulation_budget_seconds": 1500.0,
+  "slurm_job_id": "1177447",
+  "cg_reuse": "Original solve_on_gpu<true>; source included unchanged"
+}

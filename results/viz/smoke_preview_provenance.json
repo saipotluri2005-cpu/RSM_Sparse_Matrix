@@ -1,0 +1,16 @@
+{
+  "description": "Local GPU preview, not Vista measurements",
+  "command": "OMP_NUM_THREADS=4 smoke_sim --nx 80 --duration 6 --budget 600 --out NEW_DIRECTORY",
+  "cuda_architecture": "sm_89",
+  "executable_sha256": "ecbdfbd2b3745a46de302ab3b8da687500b26f56d9c10d0c235dd200c9f41696",
+  "source_sha256": {
+    "gpu_cg.cu": "276073e942718f5d8d864e91ce65d82cccf5cfa7201fd2a3bfeb6ead8c83edb2",
+    "sparse_prep.hpp": "33652d849c50503ba55399a244f0287d74ed77e1ff745c04faf60e390e1ebc15",
+    "gpu_cg_logic.hpp": "b8d45d4a053b3b1d54ab197dfc6e32f965b2cb5aa0c8de09ae59da87eec941c7",
+    "viz/smoke_sim.cu": "9e971bbab5e06dfd6632f943cf0c4e929906dee67ed05a4b45c13ab29b666c41",
+    "viz/smoke_cg_adapter.cuh": "fc0687938fc818118c40089581ce7bd6b22e91206edb01b615cf29baa1ee0c21",
+    "viz/smoke_core.cuh": "bcaf70715fda4732496967ef51930c26b2ae1f44172600abf0224d153f7523ef",
+    "viz/smoke_render.cuh": "6de6f77c623ebb2a176be87a421be39cea37dfea531c6265b290c564d17d462e"
+  },
+  "note": "The current driver additionally records model constants in config.json; the preview used the same numerical kernels."
+}
