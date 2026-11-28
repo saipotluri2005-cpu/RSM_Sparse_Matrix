@@ -14,7 +14,7 @@
 # pressure per element) assembled COO -> CSR and solved with gpu_cg on the H200.
 #
 #   sbatch fluid.slurm                       # 160 cells along the tank, 8 s
-#   NX=224 SECONDS=10 sbatch fluid.slurm     # finer (about 3x the work)
+#   NX=224 SIM_SECONDS=10 sbatch fluid.slurm     # finer (about 3x the work)
 #
 # Output: fluid_out/ (water_NNNN.bin surface meshes, foam_NNNN.bin whitewater,
 # frames.txt, scene.txt) and preview.png. Render it photoreal on a computer with
@@ -25,7 +25,7 @@ set -u
 ROOT="${SLURM_SUBMIT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 cd "$ROOT"
 NX="${NX:-160}"
-SECONDS_SIM="${SECONDS:-8}"
+SECONDS_SIM="${SIM_SECONDS:-8}"
 OUT="${OUT:-fluid_out}"
 module unload nvidia/24.7 > /dev/null 2>&1
 module load gcc/14.2.0 cuda/13.3
