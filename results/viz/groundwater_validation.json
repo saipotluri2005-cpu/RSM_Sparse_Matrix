@@ -1,0 +1,10 @@
+{
+  "max_relative_equation_residual": 7.87114129728197e-06,
+  "max_relative_water_balance_error": 3.0750941277801757e-07,
+  "peak_drawdown_m": 1.2183924913406372,
+  "steps": 120,
+  "equation_tolerance": 0.0005,
+  "water_balance_tolerance": 0.001,
+  "storage_release_m3": 429.759437049114,
+  "total_pumped_m3": 500.0
+}

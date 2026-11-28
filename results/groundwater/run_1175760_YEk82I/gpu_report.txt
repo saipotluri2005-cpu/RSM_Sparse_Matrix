@@ -1,0 +1,21 @@
+Reading matrices from: "/home1/11809/jbennikutty80/ECE379K/FEM_Visualization/viz_out/groundwater/run_1175760_YEk82I/cases/groundwater.mtx"
+Found 1 matrix file(s) to process.
+GPU: NVIDIA GH200 120GB, 95 GiB, 132 SMs
+
+==================================================
+Processing File: /home1/11809/jbennikutty80/ECE379K/FEM_Visualization/viz_out/groundwater/run_1175760_YEk82I/cases/groundwater.mtx
+==================================================
+Matrix Size:        16129 x 16129
+Nonzeros:           80137  (4.9685 per row)
+Bandwidth:          127 -> 127  (after RCM)
+Threads:            GPU (132 SMs)
+Solver:             CG + Jacobi, CSR + RCM, GPU [matrix=hbm], transient heat
+Right-hand Side:    b from groundwater_b.mtx (heat source q)
+Heat Steps:         120  (dt = 0.00833333, implicit Euler)
+Iterations Taken:   3103  (12-65 per step)
+Solve Time:         83.8979 ms  (GPU CG, all steps)
+Time per Step:      0.699149 ms
+Wall Time:          582.805 ms  (including right-hand sides and frame writes)
+Relative Residual:  9.99637e-09  (last step)
+Max Temperature:    1.21839
+Frames Written:     121 to /home1/11809/jbennikutty80/ECE379K/FEM_Visualization/viz_out/groundwater/run_1175760_YEk82I/frames/groundwater_frames.txt
