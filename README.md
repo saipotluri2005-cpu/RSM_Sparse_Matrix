@@ -172,6 +172,36 @@ matplotlib; MP4 needs a working ffmpeg (Vista's does not start), otherwise they 
 `RHS=file` also works for SuiteSparse matrices that ship a `<name>_b.mtx`. Folder scans skip
 `*_b.mtx` and `*_coord.mtx`, which are not matrices.
 
+## Water: Navier–Stokes with a finite-element pressure step (`viz/fluid/`)
+
+`viz/fluid/flip.cpp` simulates water sloshing in a glass tank shaken at its first sloshing
+frequency, with FLIP (the method used for film water). Each time step:
+
+1. particles → grid velocities on the faces of a hexahedral mesh;
+2. gravity and the tank's shaking (computed in the tank's frame);
+3. **pressure projection as a mixed finite-element method**: lowest-order Raviart–Thomas
+   velocity (one flux per element face), constant pressure per element, lumped face mass.
+   Local face matrices → COO → CSR → the SPD Schur complement `S p = B u*` is solved with
+   **`gpu_cg` on the H200** (`viz/fluid/pressure_gpu.cu` includes `gpu_cg.cu` as a library).
+   The matrix changes every step because the water moves;
+4. grid → particles (FLIP/PIC), advection;
+5. whitewater (spray, foam, bubbles) where the water traps air or forms crests.
+
+Every frame the surface is rebuilt as a closed, smoothed mesh. The run checks itself: the
+largest cell divergence after each projection and the water volume enclosed by the mesh are
+logged in `fluid_out/frames.txt`.
+
+```bash
+sbatch fluid.slurm                                  # on Vista: simulate (GPU pressure solve)
+# copy fluid_out/ to a computer with Blender (3.6+), then:
+blender -b -P viz/fluid/render_water_blender.py -- fluid_out renders           # photoreal, resumable
+blender -b -P viz/fluid/render_water_blender.py -- fluid_out renders --samples 64 --res 1280x720 --every 2   # quick pass
+python3 viz/fluid/preview_water.py fluid_out --gif preview.gif                  # quick look, no Blender
+```
+
+Options (`key=value`): `nx` (cells along the tank), `seconds`, `shake_amp`, `shake_time`,
+`depth`, `ppc`, `tol`, `mesh_res`, `max_white`, `gpu=0` (CPU solve), `out`.
+
 ## Profiling
 
 ```bash
@@ -209,6 +239,11 @@ NUMA check on the largest converged matrix. Output: `perfrun_<program>_<jobid>/`
 | `viz/gen_heat.py` | heat-conduction block (poisson3d matrix + heat sources) |
 | `viz/render_heat.py` | cutaway animation of the transient heat run |
 | `viz.slurm` | generate → GPU solve → render |
+| `viz/fluid/flip.cpp` | FLIP water simulator, mixed-FEM pressure step |
+| `viz/fluid/pressure_gpu.cu` | `gpu_cg` as a library for the simulator |
+| `viz/fluid/render_water_blender.py` | photoreal Blender (Cycles) render of the simulation |
+| `viz/fluid/preview_water.py` | quick matplotlib preview |
+| `fluid.slurm` | water simulation on a gh node |
 | `Makefile` | build, bench, tsan, perf, clean |
 | `cpu_high_level.txt` | pipeline plan |
 | `resources.md` | where to get matrices |

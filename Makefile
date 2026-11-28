@@ -8,6 +8,8 @@
 #   make gpu-quick            sbatch a short benchmark (one 64^3 matrix, 1 rep)
 #   make gpu-bench            sbatch the full benchmark (all GPU modes vs CPU on a gh node)
 #   make viz                  sbatch viz.slurm: bridge + heat cases, solved on the GPU, rendered
+#   make fluid                build the FLIP water simulator with the gpu_cg pressure solve
+#   make fluid-cpu            same simulator, CPU-only pressure solve (any machine with g++)
 #   make bench                dense vs sparse benchmark + plots (test_matrices branch)
 #   make ablation             measure each v2 scaling fix (sbatch ablation.sh)
 #   make tsan                 ThreadSanitizer check            (PROG=cpu_only for dense)
@@ -108,6 +110,15 @@ gpu-bench: gpu_cg cpu_sparse_v2 test_gpu_logic
 viz: gpu_cg
 	sbatch viz.slurm
 
+FLUID := viz/fluid
+fluid: $(FLUID)/flip_gpu
+$(FLUID)/flip_gpu: $(FLUID)/flip.cpp $(FLUID)/pressure_gpu.cu gpu_cg.cu $(GPU_HDRS)
+	$(NVCC) $(NVFLAGS) -DUSE_GPU -I. $(FLUID)/pressure_gpu.cu $(FLUID)/flip.cpp -o $@ $(GPU_LIBS)
+
+fluid-cpu: $(FLUID)/flip_cpu
+$(FLUID)/flip_cpu: $(FLUID)/flip.cpp
+	$(CXX) -std=c++17 -O3 -fopenmp $< -o $@ $(GCC_RPATH)
+
 %_tsan: %.cpp
 	$(CXX) $(TSANFLAGS) $< -o $@ $(LDFLAGS)
 
@@ -125,9 +136,9 @@ perf: $(PROG)
 	perf stat -e $(PERF_EVENTS) taskset -c $(CORES) ./$(PROG) $(MATRIX)
 
 clean:
-	rm -f $(PROGS) $(addsuffix _tsan,$(PROGS)) gpu_cg test_gpu_logic
+	rm -f $(PROGS) $(addsuffix _tsan,$(PROGS)) gpu_cg test_gpu_logic viz/fluid/flip_gpu viz/fluid/flip_cpu $(FLUID)/flip_gpu $(FLUID)/flip_cpu
 
 clean-results:
-	rm -rf benchall_*/ perfrun_*/ ablation_*/ bench_matrices/ gpu_bench_*/ viz_cases/ viz_heat/ viz_out/ *_solution.txt perf.data* cachegrind.out.*
+	rm -rf benchall_*/ perfrun_*/ ablation_*/ bench_matrices/ gpu_bench_*/ viz_cases/ viz_heat/ viz_out/ fluid_out/ renders/ *_solution.txt perf.data* cachegrind.out.*
 
-.PHONY: all ablation bench tsan perf clean clean-results gpu gpu-info gpu-test gpu-run gpu-quick gpu-bench viz
+.PHONY: all ablation bench tsan perf clean clean-results gpu gpu-info gpu-test gpu-run gpu-quick gpu-bench viz fluid fluid-cpu

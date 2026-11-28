@@ -814,6 +814,7 @@ static void run_matrix(GpuContext &g, Prepared &P)
     free_matrix(D);
 }
 
+#ifndef GPU_CG_NO_MAIN   // viz/fluid/pressure_gpu.cu includes this file as a library
 int main(int argc, char *argv[])
 {
     fs::path target = (argc > 1) ? argv[1] : "Matrices";
@@ -858,3 +859,4 @@ int main(int argc, char *argv[])
     CK(cudaStreamDestroy(g.st));
     return 0;
 }
+#endif // GPU_CG_NO_MAIN

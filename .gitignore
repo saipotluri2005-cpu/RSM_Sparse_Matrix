@@ -26,3 +26,8 @@ viz_cases/
 viz_out/
 fem_viz.*.txt
 viz_heat/
+fluid_out/
+renders/
+fluid.*.txt
+viz/fluid/flip_gpu
+viz/fluid/flip_cpu
