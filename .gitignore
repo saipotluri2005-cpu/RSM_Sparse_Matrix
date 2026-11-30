@@ -5,7 +5,12 @@ cpu_sparse_v2
 gpu_cg
 test_gpu_logic
 *_tsan
+*_clangtsan
 *.o
+tools/gen_fem
+tools/rcm_study
+tools/check_solution
+tools/omp_barrier_cost
 
 # per-run outputs (regenerate with make bench / sbatch)
 *_solution.txt
@@ -31,3 +36,5 @@ renders/
 fluid.*.txt
 viz/fluid/flip_gpu
 viz/fluid/flip_cpu
+qa_rcm_*/
+vista_qa_*.txt

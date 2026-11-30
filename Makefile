@@ -1,4 +1,4 @@
-# Build and run on TACC Vista (Arm Grace CPU).
+# Build and run on TACC Vista (Arm Grace CPU); also builds on x86-64 Linux.
 #
 #   make                      build cpu_only (dense), cpu_sparse (CSR v1) and cpu_sparse_v2
 #   make gpu                  build gpu_cg (finds nvcc, gcc 14 and cuSPARSE itself on Vista)
@@ -10,12 +10,25 @@
 #   make viz                  sbatch viz.slurm: bridge + heat cases, solved on the GPU, rendered
 #   make fluid                build the FLIP water simulator with the gpu_cg pressure solve
 #   make fluid-cpu            same simulator, CPU-only pressure solve (any machine with g++)
+#   make                      build cpu_only (dense), cpu_sparse (CSR v1), cpu_sparse_v2 and tools/
+#   make test                 correctness tests (qa/run_tests.sh), about a minute
+#   make race-check           ThreadSanitizer + Archer race check with clang (qa/race_check.sh)
 #   make bench                dense vs sparse benchmark + plots (test_matrices branch)
 #   make ablation             measure each v2 scaling fix (sbatch ablation.sh)
-#   make tsan                 ThreadSanitizer check            (PROG=cpu_only for dense)
+#   make tsan                 GCC ThreadSanitizer run          (PROG=cpu_only for dense)
 #   make perf                 perf stat, pinned to $(CORES)     (PROG=cpu_only for dense)
 #   make clean                remove binaries
 #   make clean-results        remove benchmark/perf output folders and solution files
+#
+# qa_rcm branch edits (x86 flag, tools/, test, race-check): generated with
+# assistance of claude code
+
+# -mcpu=native is the Arm spelling; x86 GCC wants -march=native
+ifeq ($(shell uname -m),aarch64)
+  ARCHFLAG ?= -mcpu=native
+else
+  ARCHFLAG ?= -march=native
+endif
 
 # Vista install locations, used when the modules are not loaded.
 # Override on another machine, e.g.  make gpu VISTA_SDK=/opt/nvidia/hpc_sdk/Linux_aarch64/25.1
@@ -27,13 +40,14 @@ CUDA_VER   ?= 13.3
 CXX      := $(or $(wildcard $(VISTA_GCC)/bin/g++),g++)
 comma    := ,
 GCC_RPATH := $(if $(wildcard $(VISTA_GCC)/lib64),-Wl$(comma)-rpath$(comma)$(VISTA_GCC)/lib64)
-CXXFLAGS := -std=c++20 -O3 -mcpu=native -fopenmp -Wall -Wextra -pthread -g -fno-omit-frame-pointer
-TSANFLAGS := -std=c++20 -O1 -g -fsanitize=thread -mcpu=native -fopenmp -Wall -Wextra -pthread
+CXXFLAGS := -std=c++20 -O3 $(ARCHFLAG) -fopenmp -Wall -Wextra -pthread -g -fno-omit-frame-pointer
+TSANFLAGS := -std=c++20 -O1 -g -fsanitize=thread $(ARCHFLAG) -fopenmp -Wall -Wextra -pthread
 LDFLAGS  := -fopenmp $(GCC_RPATH)
 
 PROGS    := cpu_only cpu_sparse cpu_sparse_v2
+TOOLS    := tools/gen_fem tools/rcm_study tools/check_solution tools/omp_barrier_cost
 
-# GPU (Hopper H200 = sm_90). Host code is compiled by gcc 14 with OpenMP.
+# GPU (Hopper, GH200 = sm_90). Host code is compiled by gcc 14 with OpenMP.
 # nvcc: from PATH (module loaded) or straight from the Vista HPC SDK.
 NVCC     := $(or $(shell which nvcc 2>/dev/null),$(wildcard $(VISTA_SDK)/cuda/$(CUDA_VER)/bin/nvcc),nvcc)
 NVCC_DIR := $(patsubst %/bin/nvcc,%,$(NVCC))
@@ -59,6 +73,13 @@ GPU_ENV  := LD_LIBRARY_PATH=$(CUSPARSE_DIR):$(VISTA_GCC)/lib64:$$LD_LIBRARY_PATH
 GPU_HDRS := sparse_prep.hpp gpu_cg_logic.hpp
 PROG     ?= cpu_sparse
 
+# Race check: clang with LLVM's OpenMP runtime (libomp), whose Archer tool
+# tells ThreadSanitizer about OpenMP synchronization. GCC's libgomp cannot.
+LLVM_DIR ?= /usr/lib/llvm-18
+CLANGXX  ?= clang++-18
+CLANGTSAN := -std=c++20 -O1 -g -fsanitize=thread -fopenmp -I$(LLVM_DIR)/include \
+             -L$(LLVM_DIR)/lib -Wl,-rpath,$(LLVM_DIR)/lib
+
 # Matrix used by tsan/perf (small for tsan; it runs 5-15x slower)
 MATRIX   ?= Matrices
 CORES    := 0-7
@@ -67,7 +88,7 @@ THREADS  := 8
 # Arm Neoverse events (verify names with: perf list)
 PERF_EVENTS := cycles,instructions,l1d_cache,l1d_cache_refill,l2d_cache_refill,ll_cache_miss_rd,stall_backend,context-switches
 
-all: $(PROGS)
+all: $(PROGS) $(TOOLS)
 
 %: %.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS)
@@ -118,9 +139,20 @@ $(FLUID)/flip_gpu: $(FLUID)/flip.cpp $(FLUID)/pressure_gpu.cu gpu_cg.cu $(GPU_HD
 fluid-cpu: $(FLUID)/flip_cpu
 $(FLUID)/flip_cpu: $(FLUID)/flip.cpp
 	$(CXX) -std=c++17 -O3 -fopenmp $< -o $@ $(GCC_RPATH)
+tools/%: tools/%.cpp tools/sparse_io.hpp tools/rcm.hpp
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS)
 
 %_tsan: %.cpp
 	$(CXX) $(TSANFLAGS) $< -o $@ $(LDFLAGS)
+
+%_clangtsan: %.cpp
+	$(CLANGXX) $(CLANGTSAN) $< -o $@
+
+test: all
+	bash qa/run_tests.sh
+
+race-check: $(TOOLS) $(addsuffix _clangtsan,$(PROGS))
+	LLVM_DIR=$(LLVM_DIR) bash qa/race_check.sh
 
 ablation: all
 	sbatch ablation.sh
@@ -136,9 +168,9 @@ perf: $(PROG)
 	perf stat -e $(PERF_EVENTS) taskset -c $(CORES) ./$(PROG) $(MATRIX)
 
 clean:
-	rm -f $(PROGS) $(addsuffix _tsan,$(PROGS)) gpu_cg test_gpu_logic viz/fluid/flip_gpu viz/fluid/flip_cpu $(FLUID)/flip_gpu $(FLUID)/flip_cpu
+	rm -f $(PROGS) $(TOOLS) $(addsuffix _tsan,$(PROGS)) $(addsuffix _clangtsan,$(PROGS)) gpu_cg test_gpu_logic $(FLUID)/flip_gpu $(FLUID)/flip_cpu
 
 clean-results:
 	rm -rf benchall_*/ perfrun_*/ ablation_*/ bench_matrices/ gpu_bench_*/ viz_cases/ viz_heat/ viz_out/ fluid_out/ renders/ *_solution.txt perf.data* cachegrind.out.*
 
-.PHONY: all ablation bench tsan perf clean clean-results gpu gpu-info gpu-test gpu-run gpu-quick gpu-bench viz fluid fluid-cpu
+.PHONY: all test race-check ablation bench tsan perf clean clean-results gpu gpu-info gpu-test gpu-run gpu-quick gpu-bench viz fluid fluid-cpu
